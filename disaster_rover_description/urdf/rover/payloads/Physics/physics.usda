@@ -1,0 +1,479 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.1.2"
+    }
+    defaultPrim = "disaster_rover"
+    doc = """Generated from Composed Stage of root layer /tmp/tmpnknyowt4/disaster_rover.usdc
+
+
+Generated from Composed Stage of root layer /tmp/urdf_import_rover_s4_3v5jl/usdex_rover/disaster_rover.usdc
+
+
+Generated from Composed Stage of root layer /tmp/urdf_import_rover_s4_3v5jl/temp_rover/rover.usd
+
+
+Generated from Composed Stage of root layer /home/sai-abhinay/disaster_ws/src/disaster_rover_description/urdf/rover/payloads/base.usd
+"""
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+over "disaster_rover"
+{
+    over "Geometry"
+    {
+        over "base_footprint"
+        {
+            over "base_link" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsArticulationRootAPI", "NewtonArticulationRootAPI", "PhysicsMassAPI"]
+            )
+            {
+                bool newton:selfCollisionEnabled = 0
+                float3 physics:diagonalInertia = (0.2725, 0.5125, 0.74)
+                float physics:mass = 12
+                quatf physics:principalAxes = (1, 0, 0, 0)
+
+                over "front_left_wheel_link" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    float3 physics:diagonalInertia = (0.0027083333, 0.0027083333, 0.005)
+                    float physics:mass = 1
+                    quatf physics:principalAxes = (1, 0, 0, 0)
+
+                    over "cylinder_1" (
+                        prepend apiSchemas = ["NewtonCollisionAPI"]
+                    )
+                    {
+                    }
+                }
+
+                over "front_right_wheel_link" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    float3 physics:diagonalInertia = (0.0027083333, 0.0027083333, 0.005)
+                    float physics:mass = 1
+                    quatf physics:principalAxes = (1, 0, 0, 0)
+
+                    over "cylinder_1" (
+                        prepend apiSchemas = ["NewtonCollisionAPI"]
+                    )
+                    {
+                    }
+                }
+
+                over "rear_left_wheel_link" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    float3 physics:diagonalInertia = (0.0027083333, 0.0027083333, 0.005)
+                    float physics:mass = 1
+                    quatf physics:principalAxes = (1, 0, 0, 0)
+
+                    over "cylinder_1" (
+                        prepend apiSchemas = ["NewtonCollisionAPI"]
+                    )
+                    {
+                    }
+                }
+
+                over "rear_right_wheel_link" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    float3 physics:diagonalInertia = (0.0027083333, 0.0027083333, 0.005)
+                    float physics:mass = 1
+                    quatf physics:principalAxes = (1, 0, 0, 0)
+
+                    over "cylinder_1" (
+                        prepend apiSchemas = ["NewtonCollisionAPI"]
+                    )
+                    {
+                    }
+                }
+
+                over "camera_link" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    float3 physics:diagonalInertia = (0.0001, 0.0001, 0.0001)
+                    float physics:mass = 0.2
+                    quatf physics:principalAxes = (1, 0, 0, 0)
+
+                    over "box_1" (
+                        prepend apiSchemas = ["NewtonCollisionAPI"]
+                    )
+                    {
+                    }
+                }
+
+                over "lidar_pole_link" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    float3 physics:diagonalInertia = (0.00004, 0.00098, 0.00098)
+                    float physics:mass = 0.2
+                    quatf physics:principalAxes = (0.5, 0.5, 0.5, 0.5)
+
+                    over "lidar_link" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    )
+                    {
+                        float3 physics:diagonalInertia = (0.00064, 0.00064, 0.00096)
+                        float physics:mass = 0.3
+                        quatf physics:principalAxes = (1, 0, 0, 0)
+
+                        over "cylinder_1" (
+                            prepend apiSchemas = ["NewtonCollisionAPI"]
+                        )
+                        {
+                        }
+                    }
+
+                    over "cylinder_1" (
+                        prepend apiSchemas = ["NewtonCollisionAPI"]
+                    )
+                    {
+                    }
+                }
+
+                over "arm_base_link" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    float3 physics:diagonalInertia = (0.0011583334, 0.0011583334, 0.00125)
+                    float physics:mass = 1
+                    quatf physics:principalAxes = (1, 0, 0, 0)
+
+                    over "upper_arm_link" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    )
+                    {
+                        float3 physics:diagonalInertia = (0.0009, 0.0117, 0.0117)
+                        float physics:mass = 1.5
+                        quatf physics:principalAxes = (0.5, 0.5, 0.5, 0.5)
+
+                        over "forearm_link" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                        )
+                        {
+                            float3 physics:diagonalInertia = (0.0005, 0.0065, 0.0065)
+                            float physics:mass = 1.2
+                            quatf physics:principalAxes = (0.5, 0.5, 0.5, 0.5)
+
+                            over "gripper_base_link" (
+                                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                            )
+                            {
+                                float3 physics:diagonalInertia = (0.00041666668, 0.00041666668, 0.00053333334)
+                                float physics:mass = 0.5
+                                quatf physics:principalAxes = (1, 0, 0, 0)
+
+                                over "left_finger_link" (
+                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                                )
+                                {
+                                    float3 physics:diagonalInertia = (0.0000066666666, 0.00008666667, 0.00008666667)
+                                    float physics:mass = 0.1
+                                    quatf physics:principalAxes = (0.5, 0.5, 0.5, 0.5)
+                                }
+
+                                over "right_finger_link" (
+                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                                )
+                                {
+                                    float3 physics:diagonalInertia = (0.0000066666666, 0.00008666667, 0.00008666667)
+                                    float physics:mass = 0.1
+                                    quatf physics:principalAxes = (0.5, 0.5, 0.5, 0.5)
+                                }
+
+                                over "box_1" (
+                                    prepend apiSchemas = ["NewtonCollisionAPI"]
+                                )
+                                {
+                                }
+                            }
+
+                            over "box_1" (
+                                prepend apiSchemas = ["NewtonCollisionAPI"]
+                            )
+                            {
+                            }
+                        }
+
+                        over "box_1" (
+                            prepend apiSchemas = ["NewtonCollisionAPI"]
+                        )
+                        {
+                        }
+                    }
+
+                    over "cylinder_1" (
+                        prepend apiSchemas = ["NewtonCollisionAPI"]
+                    )
+                    {
+                    }
+                }
+
+                over "base_link_collision" (
+                    prepend apiSchemas = ["NewtonCollisionAPI"]
+                )
+                {
+                }
+            }
+        }
+    }
+
+    over "Physics"
+    {
+        def PhysicsRevoluteJoint "front_left_wheel_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Y"
+            custom rel physics:body0
+            prepend rel physics:body0 = </disaster_rover/Geometry/base_footprint/base_link>
+            custom rel physics:body1
+            prepend rel physics:body1 = </disaster_rover/Geometry/base_footprint/base_link/front_left_wheel_link>
+            point3f physics:localPos0 = (0.25, 0.3, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsRevoluteJoint "front_right_wheel_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Y"
+            custom rel physics:body0
+            prepend rel physics:body0 = </disaster_rover/Geometry/base_footprint/base_link>
+            custom rel physics:body1
+            prepend rel physics:body1 = </disaster_rover/Geometry/base_footprint/base_link/front_right_wheel_link>
+            point3f physics:localPos0 = (0.25, -0.3, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsRevoluteJoint "rear_left_wheel_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Y"
+            custom rel physics:body0
+            prepend rel physics:body0 = </disaster_rover/Geometry/base_footprint/base_link>
+            custom rel physics:body1
+            prepend rel physics:body1 = </disaster_rover/Geometry/base_footprint/base_link/rear_left_wheel_link>
+            point3f physics:localPos0 = (-0.25, 0.3, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsRevoluteJoint "rear_right_wheel_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Y"
+            custom rel physics:body0
+            prepend rel physics:body0 = </disaster_rover/Geometry/base_footprint/base_link>
+            custom rel physics:body1
+            prepend rel physics:body1 = </disaster_rover/Geometry/base_footprint/base_link/rear_right_wheel_link>
+            point3f physics:localPos0 = (-0.25, -0.3, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsRevoluteJoint "arm_base_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 10
+            float drive:angular:physics:maxForce = 100
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            prepend rel physics:body0 = </disaster_rover/Geometry/base_footprint/base_link>
+            custom rel physics:body1
+            prepend rel physics:body1 = </disaster_rover/Geometry/base_footprint/base_link/arm_base_link>
+            point3f physics:localPos0 = (-0.2, 0, 0.18)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -179.90875
+            float physics:upperLimit = 179.90875
+            custom float urdf:dynamics:damping = 10
+            custom float urdf:dynamics:friction = 5
+            custom float urdf:limit:effort = 100
+            custom float urdf:limit:velocity = 2
+        }
+
+        def PhysicsRevoluteJoint "shoulder_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 10
+            float drive:angular:physics:maxForce = 100
+            uniform token physics:axis = "X"
+            custom rel physics:body0
+            prepend rel physics:body0 = </disaster_rover/Geometry/base_footprint/base_link/arm_base_link>
+            custom rel physics:body1
+            prepend rel physics:body1 = </disaster_rover/Geometry/base_footprint/base_link/arm_base_link/upper_arm_link>
+            point3f physics:localPos0 = (0, 0, 0.04)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -89.95438
+            float physics:upperLimit = 89.95438
+            custom float urdf:dynamics:damping = 10
+            custom float urdf:dynamics:friction = 5
+            custom float urdf:limit:effort = 100
+            custom float urdf:limit:velocity = 2
+        }
+
+        def PhysicsRevoluteJoint "elbow_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 10
+            float drive:angular:physics:maxForce = 80
+            uniform token physics:axis = "X"
+            custom rel physics:body0
+            prepend rel physics:body0 = </disaster_rover/Geometry/base_footprint/base_link/arm_base_link/upper_arm_link>
+            custom rel physics:body1
+            prepend rel physics:body1 = </disaster_rover/Geometry/base_footprint/base_link/arm_base_link/upper_arm_link/forearm_link>
+            point3f physics:localPos0 = (0, 0, 0.26)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -89.95438
+            float physics:upperLimit = 89.95438
+            custom float urdf:dynamics:damping = 10
+            custom float urdf:dynamics:friction = 5
+            custom float urdf:limit:effort = 80
+            custom float urdf:limit:velocity = 2
+        }
+
+        def PhysicsRevoluteJoint "wrist_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 10
+            float drive:angular:physics:maxForce = 50
+            uniform token physics:axis = "X"
+            custom rel physics:body0
+            prepend rel physics:body0 = </disaster_rover/Geometry/base_footprint/base_link/arm_base_link/upper_arm_link/forearm_link>
+            custom rel physics:body1
+            prepend rel physics:body1 = </disaster_rover/Geometry/base_footprint/base_link/arm_base_link/upper_arm_link/forearm_link/gripper_base_link>
+            point3f physics:localPos0 = (0, 0, 0.22)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -89.95438
+            float physics:upperLimit = 89.95438
+            custom float urdf:dynamics:damping = 10
+            custom float urdf:dynamics:friction = 5
+            custom float urdf:limit:effort = 50
+            custom float urdf:limit:velocity = 2
+        }
+
+        def PhysicsPrismaticJoint "left_finger_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:linear", "PhysicsJointStateAPI:linear"]
+        )
+        {
+            float drive:linear:physics:damping = 2
+            float drive:linear:physics:maxForce = 20
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            prepend rel physics:body0 = </disaster_rover/Geometry/base_footprint/base_link/arm_base_link/upper_arm_link/forearm_link/gripper_base_link>
+            custom rel physics:body1
+            prepend rel physics:body1 = </disaster_rover/Geometry/base_footprint/base_link/arm_base_link/upper_arm_link/forearm_link/gripper_base_link/left_finger_link>
+            point3f physics:localPos0 = (0, 0.03, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -0.4
+            float physics:upperLimit = 0.4
+            custom float urdf:dynamics:damping = 2
+            custom float urdf:dynamics:friction = 1
+            custom float urdf:limit:effort = 20
+            custom float urdf:limit:velocity = 2
+        }
+
+        def PhysicsPrismaticJoint "right_finger_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:linear", "PhysicsJointStateAPI:linear"]
+        )
+        {
+            float drive:linear:physics:damping = 2
+            float drive:linear:physics:maxForce = 20
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            prepend rel physics:body0 = </disaster_rover/Geometry/base_footprint/base_link/arm_base_link/upper_arm_link/forearm_link/gripper_base_link>
+            custom rel physics:body1
+            prepend rel physics:body1 = </disaster_rover/Geometry/base_footprint/base_link/arm_base_link/upper_arm_link/forearm_link/gripper_base_link/right_finger_link>
+            point3f physics:localPos0 = (0, -0.03, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0, -1, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = -0.4
+            float physics:upperLimit = 0.4
+            custom float urdf:dynamics:damping = 2
+            custom float urdf:dynamics:friction = 1
+            custom float urdf:limit:effort = 20
+            custom float urdf:limit:velocity = 2
+        }
+
+        def PhysicsFixedJoint "base_joint"
+        {
+            custom rel physics:body0
+            prepend rel physics:body0 = </disaster_rover>
+            custom rel physics:body1
+            prepend rel physics:body1 = </disaster_rover/Geometry/base_footprint/base_link>
+            point3f physics:localPos0 = (0, 0, 0.1)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "camera_joint"
+        {
+            custom rel physics:body0
+            prepend rel physics:body0 = </disaster_rover/Geometry/base_footprint/base_link>
+            custom rel physics:body1
+            prepend rel physics:body1 = </disaster_rover/Geometry/base_footprint/base_link/camera_link>
+            point3f physics:localPos0 = (0.32, 0, 0.18)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "lidar_pole_joint"
+        {
+            custom rel physics:body0
+            prepend rel physics:body0 = </disaster_rover/Geometry/base_footprint/base_link>
+            custom rel physics:body1
+            prepend rel physics:body1 = </disaster_rover/Geometry/base_footprint/base_link/lidar_pole_link>
+            point3f physics:localPos0 = (0, 0, 0.15)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "lidar_joint"
+        {
+            custom rel physics:body0
+            prepend rel physics:body0 = </disaster_rover/Geometry/base_footprint/base_link/lidar_pole_link>
+            custom rel physics:body1
+            prepend rel physics:body1 = </disaster_rover/Geometry/base_footprint/base_link/lidar_pole_link/lidar_link>
+            point3f physics:localPos0 = (0, 0, 0.24)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+    }
+}
+

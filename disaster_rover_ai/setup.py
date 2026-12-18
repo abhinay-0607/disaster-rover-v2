@@ -46,6 +46,7 @@ setup(
         'ambulance_reacher = disaster_rover_ai.ambulance_reacher:main',
         'backpack_pickup = disaster_rover_ai.backpack_pickup:main',
         'backpack_follower = disaster_rover_ai.backpack_follower:main',
+        'live_viewer = disaster_rover_ai.live_viewer:main',
     ],
 },
 )

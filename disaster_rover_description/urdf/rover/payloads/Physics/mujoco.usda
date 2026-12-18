@@ -1,0 +1,384 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.1.2"
+    }
+    defaultPrim = "disaster_rover"
+    doc = """Generated from Composed Stage of root layer /tmp/tmpnknyowt4/disaster_rover.usdc
+
+
+Generated from Composed Stage of root layer /tmp/urdf_import_rover_s4_3v5jl/usdex_rover/disaster_rover.usdc
+
+
+Generated from Composed Stage of root layer /tmp/urdf_import_rover_s4_3v5jl/temp_rover/rover.usd
+
+
+Generated from Composed Stage of root layer /home/sai-abhinay/disaster_ws/src/disaster_rover_description/urdf/rover/payloads/base.usd
+"""
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    subLayers = [
+        @./physics.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "disaster_rover"
+{
+    over "Physics"
+    {
+        def MjcActuator "front_left_wheel_joint_actuator"
+        {
+            uniform double mjc:forceRange:max = inf
+            uniform double mjc:forceRange:min = -inf
+            custom rel mjc:target
+            prepend rel mjc:target = </disaster_rover/Physics/front_left_wheel_joint>
+        }
+
+        def MjcActuator "front_right_wheel_joint_actuator"
+        {
+            uniform double mjc:forceRange:max = inf
+            uniform double mjc:forceRange:min = -inf
+            custom rel mjc:target
+            prepend rel mjc:target = </disaster_rover/Physics/front_right_wheel_joint>
+        }
+
+        def MjcActuator "rear_left_wheel_joint_actuator"
+        {
+            uniform double mjc:forceRange:max = inf
+            uniform double mjc:forceRange:min = -inf
+            custom rel mjc:target
+            prepend rel mjc:target = </disaster_rover/Physics/rear_left_wheel_joint>
+        }
+
+        def MjcActuator "rear_right_wheel_joint_actuator"
+        {
+            uniform double mjc:forceRange:max = inf
+            uniform double mjc:forceRange:min = -inf
+            custom rel mjc:target
+            prepend rel mjc:target = </disaster_rover/Physics/rear_right_wheel_joint>
+        }
+
+        def MjcActuator "arm_base_joint_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, 0, -10, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 100
+            uniform double mjc:forceRange:min = -100
+            uniform double[] mjc:gainPrm = [10, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            prepend rel mjc:target = </disaster_rover/Physics/arm_base_joint>
+        }
+
+        def MjcActuator "shoulder_joint_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, 0, -10, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 100
+            uniform double mjc:forceRange:min = -100
+            uniform double[] mjc:gainPrm = [10, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            prepend rel mjc:target = </disaster_rover/Physics/shoulder_joint>
+        }
+
+        def MjcActuator "elbow_joint_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, 0, -10, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 80
+            uniform double mjc:forceRange:min = -80
+            uniform double[] mjc:gainPrm = [10, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            prepend rel mjc:target = </disaster_rover/Physics/elbow_joint>
+        }
+
+        def MjcActuator "wrist_joint_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, 0, -10, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 50
+            uniform double mjc:forceRange:min = -50
+            uniform double[] mjc:gainPrm = [10, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            prepend rel mjc:target = </disaster_rover/Physics/wrist_joint>
+        }
+
+        def MjcActuator "left_finger_joint_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, 0, -2, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 20
+            uniform double mjc:forceRange:min = -20
+            uniform double[] mjc:gainPrm = [2, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            prepend rel mjc:target = </disaster_rover/Physics/left_finger_joint>
+        }
+
+        def MjcActuator "right_finger_joint_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, 0, -2, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 20
+            uniform double mjc:forceRange:min = -20
+            uniform double[] mjc:gainPrm = [2, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            prepend rel mjc:target = </disaster_rover/Physics/right_finger_joint>
+        }
+
+        over "arm_base_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            custom float mjc:frictionloss = 5
+        }
+
+        over "shoulder_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            custom float mjc:frictionloss = 5
+        }
+
+        over "elbow_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            custom float mjc:frictionloss = 5
+        }
+
+        over "wrist_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            custom float mjc:frictionloss = 5
+        }
+
+        over "left_finger_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:linear", "PhysicsJointStateAPI:linear"]
+        )
+        {
+            custom float mjc:frictionloss = 1
+        }
+
+        over "right_finger_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:linear", "PhysicsJointStateAPI:linear"]
+        )
+        {
+            custom float mjc:frictionloss = 1
+        }
+
+        over "base_joint"
+        {
+        }
+
+        over "front_left_wheel_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "front_right_wheel_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "rear_left_wheel_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "rear_right_wheel_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "camera_joint"
+        {
+        }
+
+        over "lidar_pole_joint"
+        {
+        }
+
+        over "lidar_joint"
+        {
+        }
+    }
+
+    over "Geometry"
+    {
+        over "base_footprint"
+        {
+            over "base_link"
+            {
+                over "front_left_wheel_link"
+                {
+                    over "cylinder"
+                    {
+                    }
+
+                    over "cylinder_1"
+                    {
+                    }
+                }
+
+                over "front_right_wheel_link"
+                {
+                    over "cylinder"
+                    {
+                    }
+
+                    over "cylinder_1"
+                    {
+                    }
+                }
+
+                over "rear_left_wheel_link"
+                {
+                    over "cylinder"
+                    {
+                    }
+
+                    over "cylinder_1"
+                    {
+                    }
+                }
+
+                over "rear_right_wheel_link"
+                {
+                    over "cylinder"
+                    {
+                    }
+
+                    over "cylinder_1"
+                    {
+                    }
+                }
+
+                over "camera_link"
+                {
+                    over "box"
+                    {
+                    }
+
+                    over "box_1"
+                    {
+                    }
+                }
+
+                over "lidar_pole_link"
+                {
+                    over "lidar_link"
+                    {
+                        over "cylinder"
+                        {
+                        }
+
+                        over "cylinder_1"
+                        {
+                        }
+                    }
+
+                    over "cylinder"
+                    {
+                    }
+
+                    over "cylinder_1"
+                    {
+                    }
+                }
+
+                over "arm_base_link"
+                {
+                    over "upper_arm_link"
+                    {
+                        over "forearm_link"
+                        {
+                            over "gripper_base_link"
+                            {
+                                over "left_finger_link"
+                                {
+                                    over "box"
+                                    {
+                                    }
+                                }
+
+                                over "right_finger_link"
+                                {
+                                    over "box"
+                                    {
+                                    }
+                                }
+
+                                over "box"
+                                {
+                                }
+
+                                over "box_1"
+                                {
+                                }
+                            }
+
+                            over "box"
+                            {
+                            }
+
+                            over "box_1"
+                            {
+                            }
+                        }
+
+                        over "box"
+                        {
+                        }
+
+                        over "box_1"
+                        {
+                        }
+                    }
+
+                    over "cylinder"
+                    {
+                    }
+
+                    over "cylinder_1"
+                    {
+                    }
+                }
+
+                over "box"
+                {
+                }
+
+                over "base_link_collision"
+                {
+                }
+            }
+        }
+    }
+
+    over "Materials"
+    {
+        over "blue"
+        {
+        }
+
+        over "black"
+        {
+        }
+
+        over "grey"
+        {
+        }
+    }
+}
+

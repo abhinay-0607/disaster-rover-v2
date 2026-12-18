@@ -274,10 +274,10 @@
 
     <visual>
 
-      <origin xyz="0 0 0.12"/>
+      <origin xyz="0 0 0.035"/>
 
       <geometry>
-        <cylinder radius="0.02" length="0.24"/>
+        <cylinder radius="0.02" length="0.07"/>
       </geometry>
 
       <material name="grey"/>
@@ -286,10 +286,10 @@
 
     <collision>
 
-      <origin xyz="0 0 0.12"/>
+      <origin xyz="0 0 0.035"/>
 
       <geometry>
-        <cylinder radius="0.02" length="0.24"/>
+        <cylinder radius="0.02" length="0.07"/>
       </geometry>
 
     </collision>
@@ -297,7 +297,7 @@
     <xacro:cylinder_inertia
       m="0.2"
       r="0.02"
-      l="0.24"/>
+      l="0.07"/>
 
   </link>
 
@@ -306,7 +306,7 @@
     <parent link="base_link"/>
     <child link="lidar_pole_link"/>
 
-    <origin xyz="0 0 0.15"/>
+    <origin xyz="0.28 0 0.15"/>
 
   </joint>
 
@@ -345,7 +345,7 @@
     <parent link="lidar_pole_link"/>
     <child link="lidar_link"/>
 
-    <origin xyz="0 0 0.24"/>
+    <origin xyz="0 0 0.07"/>
 
   </joint>
 
@@ -394,7 +394,7 @@
     <parent link="base_link"/>
     <child link="arm_base_link"/>
 
-    <origin xyz="-0.20 0 0.18"/>
+    <origin xyz="0.08 0 0.15"/>
 
     <axis xyz="0 0 1"/>
 
@@ -403,7 +403,7 @@
            effort="100"
            velocity="2"/>
 
-    <dynamics damping="10.0" friction="5.0"/>
+    <dynamics damping="1.5" friction="0.2"/>
 
   </joint>
 
@@ -456,14 +456,14 @@
 
     <origin xyz="0 0 0.04"/>
 
-    <axis xyz="1 0 0"/>
+    <axis xyz="0 1 0"/>
 
     <limit lower="-1.57"
            upper="1.57"
            effort="100"
            velocity="2"/>
 
-    <dynamics damping="10.0" friction="5.0"/>
+    <dynamics damping="1.5" friction="0.2"/>
 
   </joint>
 
@@ -515,14 +515,14 @@
 
     <origin xyz="0 0 0.26"/>
 
-    <axis xyz="1 0 0"/>
+    <axis xyz="0 1 0"/>
 
     <limit lower="-1.57"
            upper="1.57"
            effort="80"
            velocity="2"/>
 
-    <dynamics damping="10.0" friction="5.0"/>
+    <dynamics damping="1.5" friction="0.2"/>
 
   </joint>
 
@@ -573,14 +573,14 @@
 
     <origin xyz="0 0 0.22"/>
 
-    <axis xyz="1 0 0"/>
+    <axis xyz="0 1 0"/>
 
     <limit lower="-1.57"
            upper="1.57"
            effort="50"
            velocity="2"/>
 
-    <dynamics damping="10.0" friction="5.0"/>
+    <dynamics damping="1.5" friction="0.2"/>
 
   </joint>
 
@@ -632,14 +632,14 @@
 
     <origin xyz="0 0.03 0"/>
 
-    <axis xyz="0 0 1"/>
+    <axis xyz="0 1 0"/>
 
-    <limit lower="-0.4"
-           upper="0.4"
+    <limit lower="-0.025"
+           upper="0.04"
            effort="20"
            velocity="2"/>
 
-    <dynamics damping="2.0" friction="1.0"/>
+    <dynamics damping="0.5" friction="0.1"/>
 
   </joint>
 
@@ -689,14 +689,14 @@
 
     <origin xyz="0 -0.03 0"/>
 
-    <axis xyz="0 0 -1"/>
+    <axis xyz="0 -1 0"/>
 
-    <limit lower="-0.4"
-           upper="0.4"
+    <limit lower="-0.025"
+           upper="0.04"
            effort="20"
            velocity="2"/>
 
-    <dynamics damping="2.0" friction="1.0"/>
+    <dynamics damping="0.5" friction="0.1"/>
 
   </joint>
 
@@ -708,6 +708,8 @@
 
     <sensor name="imu_sensor" type="imu">
 
+      <topic>/imu</topic>
+      <gz_frame_id>base_link</gz_frame_id>
       <always_on>true</always_on>
 
       <update_rate>100</update_rate>
@@ -755,7 +757,7 @@
         </scan>
 
         <range>
-          <min>0.12</min>
+          <min>0.35</min>
           <max>12.0</max>
           <resolution>0.01</resolution>
         </range>

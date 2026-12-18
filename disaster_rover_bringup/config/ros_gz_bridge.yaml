@@ -6,10 +6,18 @@
   gz_type_name: "gz.msgs.Clock"
   direction: GZ_TO_ROS
 
+# ================= TF =================
+
+- ros_topic_name: "/tf"
+  gz_topic_name: "/tf"
+  ros_type_name: "tf2_msgs/msg/TFMessage"
+  gz_type_name: "gz.msgs.Pose_V"
+  direction: GZ_TO_ROS
+
 # ================= ODOM =================
 
 - ros_topic_name: "/odom"
-  gz_topic_name: "/model/disaster_rover/odometry"
+  gz_topic_name: "/odom"
   ros_type_name: "nav_msgs/msg/Odometry"
   gz_type_name: "gz.msgs.Odometry"
   direction: GZ_TO_ROS
@@ -33,9 +41,31 @@
 # ================= IMU =================
 
 - ros_topic_name: "/imu"
-  gz_topic_name: "/world/beach_disaster_world/model/disaster_rover/link/base_footprint/sensor/imu_sensor/imu"
+  gz_topic_name: "/imu"
   ros_type_name: "sensor_msgs/msg/Imu"
   gz_type_name: "gz.msgs.IMU"
+  direction: GZ_TO_ROS
+
+# ================= LIDAR =================
+
+- ros_topic_name: "/scan"
+  gz_topic_name: "/scan"
+  ros_type_name: "sensor_msgs/msg/LaserScan"
+  gz_type_name: "gz.msgs.LaserScan"
+  direction: GZ_TO_ROS
+
+# ================= CAMERA =================
+
+- ros_topic_name: "/camera/image_raw"
+  gz_topic_name: "/camera"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "gz.msgs.Image"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/camera/camera_info"
+  gz_topic_name: "/camera_info"
+  ros_type_name: "sensor_msgs/msg/CameraInfo"
+  gz_type_name: "gz.msgs.CameraInfo"
   direction: GZ_TO_ROS
 
 # ================= ARM BASE =================
@@ -70,27 +100,7 @@
   gz_type_name: "gz.msgs.Double"
   direction: ROS_TO_GZ
 
-  
-
-# - ros_topic_name: "/scan"
-#   gz_topic_name: "/world/beach_disaster_world/model/disaster_rover/link/lidar_link/sensor/lidar_sensor/scan"
-#   ros_type_name: "sensor_msgs/msg/LaserScan"
-#   gz_type_name: "gz.msgs.LaserScan"
-#   direction: GZ_TO_ROS
-
-- ros_topic_name: "/camera/image_raw"
-  gz_topic_name: "/world/beach_disaster_world/model/disaster_rover/link/camera_link/sensor/camera_sensor/image"
-  ros_type_name: "sensor_msgs/msg/Image"
-  gz_type_name: "gz.msgs.Image"
-  direction: GZ_TO_ROS
-
-- ros_topic_name: "/camera/camera_info"
-  gz_topic_name: "/world/beach_disaster_world/model/disaster_rover/link/camera_link/sensor/camera_sensor/camera_info"
-  ros_type_name: "sensor_msgs/msg/CameraInfo"
-  gz_type_name: "gz.msgs.CameraInfo"
-  direction: GZ_TO_ROS
-
-  # ================= LEFT FINGER =================
+# ================= LEFT FINGER =================
 
 - ros_topic_name: "/left_finger_joint/cmd_pos"
   gz_topic_name: "/model/disaster_rover/joint/left_finger_joint/0/cmd_pos"

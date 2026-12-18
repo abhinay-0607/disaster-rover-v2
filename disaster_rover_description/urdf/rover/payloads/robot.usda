@@ -1,0 +1,229 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.1.2"
+    }
+    defaultPrim = "disaster_rover"
+    doc = """Generated from Composed Stage of root layer /tmp/tmpnknyowt4/disaster_rover.usdc
+
+
+Generated from Composed Stage of root layer /tmp/urdf_import_rover_s4_3v5jl/usdex_rover/disaster_rover.usdc
+
+
+Generated from Composed Stage of root layer /tmp/urdf_import_rover_s4_3v5jl/temp_rover/rover.usd
+"""
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+over "disaster_rover" (
+    prepend apiSchemas = ["IsaacRobotAPI"]
+)
+{
+    prepend rel isaac:physics:robotJoints = [
+        </disaster_rover/Physics/base_joint>,
+        </disaster_rover/Physics/front_left_wheel_joint>,
+        </disaster_rover/Physics/front_right_wheel_joint>,
+        </disaster_rover/Physics/rear_left_wheel_joint>,
+        </disaster_rover/Physics/rear_right_wheel_joint>,
+        </disaster_rover/Physics/camera_joint>,
+        </disaster_rover/Physics/lidar_pole_joint>,
+        </disaster_rover/Physics/arm_base_joint>,
+        </disaster_rover/Physics/lidar_joint>,
+        </disaster_rover/Physics/shoulder_joint>,
+        </disaster_rover/Physics/elbow_joint>,
+        </disaster_rover/Physics/wrist_joint>,
+        </disaster_rover/Physics/left_finger_joint>,
+        </disaster_rover/Physics/right_finger_joint>,
+    ]
+    prepend rel isaac:physics:robotLinks = [
+        </disaster_rover/Geometry/base_footprint/base_link>,
+        </disaster_rover/Geometry/base_footprint/base_link/front_left_wheel_link>,
+        </disaster_rover/Geometry/base_footprint/base_link/front_right_wheel_link>,
+        </disaster_rover/Geometry/base_footprint/base_link/rear_left_wheel_link>,
+        </disaster_rover/Geometry/base_footprint/base_link/rear_right_wheel_link>,
+        </disaster_rover/Geometry/base_footprint/base_link/camera_link>,
+        </disaster_rover/Geometry/base_footprint/base_link/lidar_pole_link>,
+        </disaster_rover/Geometry/base_footprint/base_link/lidar_pole_link/lidar_link>,
+        </disaster_rover/Geometry/base_footprint/base_link/arm_base_link>,
+        </disaster_rover/Geometry/base_footprint/base_link/arm_base_link/upper_arm_link>,
+        </disaster_rover/Geometry/base_footprint/base_link/arm_base_link/upper_arm_link/forearm_link>,
+        </disaster_rover/Geometry/base_footprint/base_link/arm_base_link/upper_arm_link/forearm_link/gripper_base_link>,
+        </disaster_rover/Geometry/base_footprint/base_link/arm_base_link/upper_arm_link/forearm_link/gripper_base_link/left_finger_link>,
+        </disaster_rover/Geometry/base_footprint/base_link/arm_base_link/upper_arm_link/forearm_link/gripper_base_link/right_finger_link>,
+    ]
+    token isaac:robotType = "Default"
+
+    over "Geometry"
+    {
+        over "base_footprint"
+        {
+            over "base_link" (
+                prepend apiSchemas = ["IsaacLinkAPI"]
+            )
+            {
+                over "front_left_wheel_link" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                }
+
+                over "front_right_wheel_link" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                }
+
+                over "rear_left_wheel_link" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                }
+
+                over "rear_right_wheel_link" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                }
+
+                over "camera_link" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                }
+
+                over "lidar_pole_link" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                    over "lidar_link" (
+                        prepend apiSchemas = ["IsaacLinkAPI"]
+                    )
+                    {
+                    }
+                }
+
+                over "arm_base_link" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                    over "upper_arm_link" (
+                        prepend apiSchemas = ["IsaacLinkAPI"]
+                    )
+                    {
+                        over "forearm_link" (
+                            prepend apiSchemas = ["IsaacLinkAPI"]
+                        )
+                        {
+                            over "gripper_base_link" (
+                                prepend apiSchemas = ["IsaacLinkAPI"]
+                            )
+                            {
+                                over "left_finger_link" (
+                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                )
+                                {
+                                }
+
+                                over "right_finger_link" (
+                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                )
+                                {
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    over "Physics"
+    {
+        over "base_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "front_left_wheel_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "front_right_wheel_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "rear_left_wheel_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "rear_right_wheel_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "camera_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "lidar_pole_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "lidar_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "arm_base_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "shoulder_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "elbow_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "wrist_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "left_finger_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "right_finger_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+    }
+}
+

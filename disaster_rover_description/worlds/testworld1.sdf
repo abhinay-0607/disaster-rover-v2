@@ -26,14 +26,11 @@
   <!-- ================================================= -->
   <!-- PHYSICS                                           -->
   <!-- ================================================= -->
-  <physics name="1ms" type="ignored">
-    <max_step_size>0.001</max_step_size>
+  <physics name="4ms" type="ode">
+    <max_step_size>0.004</max_step_size>
     <real_time_factor>1.0</real_time_factor>
+    <real_time_update_rate>250</real_time_update_rate>
   </physics>
-  <physics type="ode">
-  <max_step_size>0.01</max_step_size>
-  <real_time_update_rate>100</real_time_update_rate>
-</physics>
 
   <!-- ================================================= -->
   <!-- PLUGINS                                           -->
@@ -613,11 +610,24 @@
        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
 
   <!-- Survivor site 1  (NW near collapsed wall) -->
-  <include>
-    <name>survivor_backpack_1</name>
+  <model name="survivor_backpack_1">
+    <static>true</static>
     <pose>-24 22 0 0 0 0.8</pose>
-    <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Backpack</uri>
-  </include>
+    <link name="link">
+      <visual name="pack_body"><pose>0 0 0.11 0 0 0</pose>
+        <geometry><box><size>0.22 0.28 0.22</size></box></geometry>
+        <material><ambient>0.90 0.15 0.05 1</ambient><diffuse>1.0 0.20 0.05 1</diffuse></material>
+      </visual>
+      <visual name="pack_flap"><pose>0.01 0 0.21 0 0 0</pose>
+        <geometry><box><size>0.24 0.30 0.05</size></box></geometry>
+        <material><ambient>0.15 0.15 0.15 1</ambient><diffuse>0.20 0.20 0.20 1</diffuse></material>
+      </visual>
+      <visual name="med_cross"><pose>0.115 0 0.11 0 0 0</pose>
+        <geometry><box><size>0.01 0.11 0.11</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1.0 1.0 1.0 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
   <include>
     <name>survivor_person_1</name>
     <pose>-23.5 21.5 0 0 0 -0.5</pose>
@@ -625,11 +635,24 @@
   </include>
 
   <!-- Survivor site 2  (SE near seawall) -->
-  <include>
-    <name>survivor_backpack_2</name>
+  <model name="survivor_backpack_2">
+    <static>true</static>
     <pose>24 -20 0 0 0 1.5</pose>
-    <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Backpack</uri>
-  </include>
+    <link name="link">
+      <visual name="pack_body"><pose>0 0 0.11 0 0 0</pose>
+        <geometry><box><size>0.22 0.28 0.22</size></box></geometry>
+        <material><ambient>0.90 0.15 0.05 1</ambient><diffuse>1.0 0.20 0.05 1</diffuse></material>
+      </visual>
+      <visual name="pack_flap"><pose>0.01 0 0.21 0 0 0</pose>
+        <geometry><box><size>0.24 0.30 0.05</size></box></geometry>
+        <material><ambient>0.15 0.15 0.15 1</ambient><diffuse>0.20 0.20 0.20 1</diffuse></material>
+      </visual>
+      <visual name="med_cross"><pose>0.115 0 0.11 0 0 0</pose>
+        <geometry><box><size>0.01 0.11 0.11</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1.0 1.0 1.0 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
   <include>
     <name>survivor_person_2</name>
     <pose>24.5 -19 0 0 0 2.1</pose>
@@ -637,11 +660,24 @@
   </include>
 
   <!-- Survivor site 3  (North, deep interior) -->
-  <include>
-    <name>survivor_backpack_3</name>
+  <model name="survivor_backpack_3">
+    <static>true</static>
     <pose>0 28 0 0 0 -1.0</pose>
-    <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Backpack</uri>
-  </include>
+    <link name="link">
+      <visual name="pack_body"><pose>0 0 0.11 0 0 0</pose>
+        <geometry><box><size>0.22 0.28 0.22</size></box></geometry>
+        <material><ambient>0.90 0.15 0.05 1</ambient><diffuse>1.0 0.20 0.05 1</diffuse></material>
+      </visual>
+      <visual name="pack_flap"><pose>0.01 0 0.21 0 0 0</pose>
+        <geometry><box><size>0.24 0.30 0.05</size></box></geometry>
+        <material><ambient>0.15 0.15 0.15 1</ambient><diffuse>0.20 0.20 0.20 1</diffuse></material>
+      </visual>
+      <visual name="med_cross"><pose>0.115 0 0.11 0 0 0</pose>
+        <geometry><box><size>0.01 0.11 0.11</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1.0 1.0 1.0 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
   <include>
     <name>survivor_person_3</name>
     <pose>0.8 27.5 0 0 0 0.3</pose>

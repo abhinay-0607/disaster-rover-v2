@@ -1,0 +1,103 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.1.2"
+    }
+    defaultPrim = "disaster_rover"
+    doc = """Generated from Composed Stage of root layer /tmp/tmpnknyowt4/disaster_rover.usdc
+
+
+Generated from Composed Stage of root layer /tmp/urdf_import_rover_s4_3v5jl/usdex_rover/disaster_rover.usdc
+
+
+Generated from Composed Stage of root layer /tmp/urdf_import_rover_s4_3v5jl/temp_rover/rover.usd
+
+
+Generated from Composed Stage of root layer /home/sai-abhinay/disaster_ws/src/disaster_rover_description/urdf/rover/payloads/base.usd
+"""
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    subLayers = [
+        @./physics.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "disaster_rover"
+{
+    over "Physics"
+    {
+        over "front_left_wheel_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+        }
+
+        over "front_right_wheel_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+        }
+
+        over "rear_left_wheel_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+        }
+
+        over "rear_right_wheel_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+        }
+
+        over "arm_base_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:jointFriction = 5
+            float physxJoint:maxJointVelocity = 114.59156
+        }
+
+        over "shoulder_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:jointFriction = 5
+            float physxJoint:maxJointVelocity = 114.59156
+        }
+
+        over "elbow_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:jointFriction = 5
+            float physxJoint:maxJointVelocity = 114.59156
+        }
+
+        over "wrist_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:jointFriction = 5
+            float physxJoint:maxJointVelocity = 114.59156
+        }
+
+        over "left_finger_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:jointFriction = 1
+            float physxJoint:maxJointVelocity = 114.59156
+        }
+
+        over "right_finger_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:jointFriction = 1
+            float physxJoint:maxJointVelocity = 114.59156
+        }
+    }
+}
+

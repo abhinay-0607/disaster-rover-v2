@@ -6,11 +6,11 @@ options = {
   trajectory_builder = TRAJECTORY_BUILDER,
 
   map_frame = "map",
-  tracking_frame = "base_link",
-  published_frame = "base_link",
+  tracking_frame = "base_footprint",
+  published_frame = "odom",
   odom_frame = "odom",
 
-  provide_odom_frame = true,
+  provide_odom_frame = false,
   publish_frame_projected_to_2d = true,
 
   use_odometry = true,
@@ -39,7 +39,14 @@ MAP_BUILDER.use_trajectory_builder_2d = true
 
 TRAJECTORY_BUILDER_2D.use_imu_data = false
 
-TRAJECTORY_BUILDER_2D.min_range = 0.12
+TRAJECTORY_BUILDER_2D.min_range = 0.35
 TRAJECTORY_BUILDER_2D.max_range = 12.0
+TRAJECTORY_BUILDER_2D.ceres_scan_matcher.occupied_space_weight = 1.
+TRAJECTORY_BUILDER_2D.ceres_scan_matcher.translation_weight = 100.
+TRAJECTORY_BUILDER_2D.ceres_scan_matcher.rotation_weight = 1000.
+
+POSE_GRAPH.optimize_every_n_nodes = 0
+POSE_GRAPH.optimization_problem.odometry_translation_weight = 1e6
+POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e6
 
 return options

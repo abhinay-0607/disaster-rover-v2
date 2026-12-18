@@ -22,9 +22,9 @@
 
       <topic>/cmd_vel</topic>
 
-      <odom_topic>/odom</odom_topic>
+      <odom_topic>/wheel_odom</odom_topic>
 
-      <tf_topic>/tf</tf_topic>
+      <tf_topic>/wheel_tf</tf_topic>
 
       <frame_id>odom</frame_id>
 
@@ -214,7 +214,7 @@
 <gazebo>
   <plugin
     filename="gz-sim-joint-position-controller-system"
-    name="left_finger_controller">
+    name="gz::sim::systems::JointPositionController">
 
     <joint_name>left_finger_joint</joint_name>
 
@@ -224,8 +224,8 @@
     <i_gain>0.01</i_gain>
     <d_gain>5</d_gain>
 
-    <cmd_max>0.4</cmd_max>
-    <cmd_min>-0.4</cmd_min>
+    <cmd_max>50</cmd_max>
+    <cmd_min>-50</cmd_min>
 
   </plugin>
 </gazebo>
@@ -237,7 +237,7 @@
 <gazebo>
   <plugin
     filename="gz-sim-joint-position-controller-system"
-    name="right_finger_controller">
+    name="gz::sim::systems::JointPositionController">
 
     <joint_name>right_finger_joint</joint_name>
 
@@ -247,21 +247,27 @@
     <i_gain>0.01</i_gain>
     <d_gain>5</d_gain>
 
-    <cmd_max>0.4</cmd_max>
-    <cmd_min>-0.4</cmd_min>
+    <cmd_max>50</cmd_max>
+    <cmd_min>-50</cmd_min>
 
   </plugin>
 </gazebo>
   <!-- ================================================= -->
-  <!-- ODOMETRY -->
+  <!-- ODOMETRY                                          -->
   <!-- ================================================= -->
-<!-- 
+
   <gazebo>
     <plugin
       filename="gz-sim-odometry-publisher-system"
       name="gz::sim::systems::OdometryPublisher">
+      <odom_frame>odom</odom_frame>
+      <robot_base_frame>base_footprint</robot_base_frame>
+      <odom_topic>/odom</odom_topic>
+      <tf_topic>/tf</tf_topic>
+      <dimensions>2</dimensions>
+      <odom_publish_frequency>50</odom_publish_frequency>
     </plugin>
-  </gazebo> -->
+  </gazebo>
 
   <!-- ================================================= -->
   <!-- SCENE BROADCASTER -->
@@ -286,9 +292,9 @@
 
       <topic>/model/disaster_rover/joint/arm_base_joint/0/cmd_pos</topic>
 
-      <p_gain>100</p_gain>
-      <i_gain>0.01</i_gain>
-      <d_gain>10</d_gain>
+      <p_gain>250</p_gain>
+      <i_gain>0.5</i_gain>
+      <d_gain>20</d_gain>
 
       <cmd_max>500</cmd_max>
       <cmd_min>-500</cmd_min>
@@ -307,9 +313,9 @@
 
       <topic>/model/disaster_rover/joint/shoulder_joint/0/cmd_pos</topic>
 
-      <p_gain>100</p_gain>
-      <i_gain>0.01</i_gain>
-      <d_gain>10</d_gain>
+      <p_gain>250</p_gain>
+      <i_gain>0.5</i_gain>
+      <d_gain>20</d_gain>
 
       <cmd_max>500</cmd_max>
       <cmd_min>-500</cmd_min>
@@ -328,9 +334,9 @@
 
       <topic>/model/disaster_rover/joint/elbow_joint/0/cmd_pos</topic>
 
-      <p_gain>100</p_gain>
-      <i_gain>0.01</i_gain>
-      <d_gain>10</d_gain>
+      <p_gain>250</p_gain>
+      <i_gain>0.5</i_gain>
+      <d_gain>20</d_gain>
 
       <cmd_max>500</cmd_max>
       <cmd_min>-500</cmd_min>
@@ -349,9 +355,9 @@
 
       <topic>/model/disaster_rover/joint/wrist_joint/0/cmd_pos</topic>
 
-      <p_gain>100</p_gain>
-      <i_gain>0.01</i_gain>
-      <d_gain>10</d_gain>
+      <p_gain>250</p_gain>
+      <i_gain>0.5</i_gain>
+      <d_gain>20</d_gain>
 
       <cmd_max>500</cmd_max>
       <cmd_min>-500</cmd_min>
